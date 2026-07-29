@@ -1,0 +1,24 @@
+{
+  "name": "lumen-assistente",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Copiloto de dúvidas de aluno com recuperação aumentada e roteamento de intenção. Trabalho da disciplina IA Generativa Aplicada ao Desenvolvimento.",
+  "scripts": {
+    "ingerir": "node scripts/ingerir.mjs",
+    "gerar-alunos": "node scripts/gerar_alunos.mjs",
+    "seed": "npm run gerar-alunos && npm run ingerir",
+    "buscar": "node scripts/buscar.mjs",
+    "testar": "node scripts/testar_chat.mjs",
+    "prints": "node scripts/prints.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.62.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,61 @@
+﻿# Segredos
+.env
+.env.*
+!.env.example
+
+# Estado local do CLI do Supabase. É cache, não fonte, e o linked-project.json
+# carrega e-mail pessoal, project ref e id da organização.
+supabase/.temp/
+
+# ─────────────────────────────────────────────────────────────────────────
+# De-identificação
+# ─────────────────────────────────────────────────────────────────────────
+#
+# A regra anterior tentava versionar por exceção: ignorava kb/*.md e abria
+# exceção para os arquivos "de conteúdo público". A justificativa estava errada,
+# e uma auditoria derrubou em uma frase: PÚBLICO NÃO É DE-IDENTIFICADO. O site
+# institucional é público e nomeia a escola, o CNPJ, o endereço, os professores
+# e as entidades parceiras.
+#
+# Agora a base inteira fica fora, sem exceção. Whitelist por negação falha
+# aberta: basta editar uma linha para publicar tudo de uma vez.
+kb/
+
+# O MAPA DE ANONIMIZAÇÃO É A CHAVE DE RE-IDENTIFICAÇÃO.
+#
+# Todo lado esquerdo do par é o valor real. Publicar este arquivo entrega o
+# dicionário completo de fictício para real, entidade por entidade, e torna o
+# pseudônimo decorativo. É pior que não anonimizar, porque parece proteção.
+#
+# Colocá-lo no .gitignore dentro da pasta da função quebrou a aplicação: a CLI do
+# Supabase respeita o .gitignore ao empacotar, o import falhou no boot e a função
+# devolvia WORKER_ERROR. A conclusão é que o mapa é SEGREDO, e segredo não vive em
+# arquivo de código. Ele agora vive na tabela `anonimizacao`, e este arquivo local
+# é só a semente, carregada por scripts/semear_mapa.mjs.
+mapa-anonimizacao.local.json
+
+# Log de iteração do front. Não é entregável, e a seção de correções documenta o
+# antes e o depois da de-identificação em prosa, o que anula o pseudônimo melhor
+# que qualquer termo solto. O processo já está narrado no documento teórico.
+docs/PROMPT_LOVABLE.md
+
+# Os prints VOLTARAM ao versionamento depois de regerados sobre a interface
+# de-identificada, e conferidos um por um.
+#
+# Ficam aqui como registro: o vazamento neles está no PIXEL, não no texto, então
+# nenhuma varredura de string pega. Se a interface mudar de identidade outra vez,
+# regere com scripts/prints.mjs ANTES de commitar, e confira visualmente.
+
+node_modules/
+dist/
+.DS_Store
+
+# Material de preparação, não é entregável e não interessa a terceiros.
+#
+# ESPECIFICACAO.md são as notas de engenharia da construção: cronograma com prazo,
+# lista de pendências, decisões em aberto e recomendações. É diálogo de trabalho, e
+# o que dele importa está no documento teórico.
+#
+# ROTEIRO_VIDEO.md é preparação de gravação, com o que falar em cada segundo.
+ESPECIFICACAO.md
+docs/ROTEIRO_VIDEO.md

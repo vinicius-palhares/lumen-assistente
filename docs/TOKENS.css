@@ -1,0 +1,67 @@
+﻿/* Lumen. Direção editorial.
+ *
+ * Cole isto no Lovable como PRIMEIRA instrução, antes de pedir qualquer
+ * componente. Se você pedir a interface primeiro, ele espalha classe de cor
+ * literal pelo código e depois ignora metade destas variáveis.
+ *
+ * Os nomes seguem o contrato do shadcn/ui de propósito. Componente do shadcn lê
+ * --primary, --muted-foreground, --border e --ring. Nome próprio bonito que o
+ * componente não conhece não pinta nada.
+ */
+
+:root {
+  /* Base neutra quente. Pedra, não cinza. É o que separa produto caro de
+     bootstrap padrão: cinza puro parece rascunho. */
+  --background: #FAFAF9;
+  --foreground: #1C1917;
+
+  --card: #FFFFFF;
+  --card-foreground: #1C1917;
+  --popover: #FFFFFF;
+  --popover-foreground: #1C1917;
+
+  --secondary: #F5F4F1;
+  --secondary-foreground: #292524;
+
+  --muted: #F5F4F1;
+  /* #57534E e não #A8A29A. O stop 400 é o erro clássico de paleta: bonito no
+     Figma e reprovado em contraste. Este passa 7:1 sobre o fundo. */
+  --muted-foreground: #57534E;
+
+  --border: #EAE8E3;
+  --input: #D9D6CF;
+
+  /* Petrol. Escapa do roxo-azul que virou sinônimo de produto de IA, e não
+     encosta na paleta da instituição de origem. */
+  --primary: #146555;
+  --primary-foreground: #FAFAF9;
+  --primary-hover: #0F4E42;
+
+  --accent: #ECF5F3;
+  --accent-foreground: #0A3730;
+
+  --destructive: #A93226;
+  --destructive-foreground: #FAFAF9;
+
+  --ring: #146555;
+  --radius: 0.5rem;
+
+  /* Estados de confiança da fonte. O âmbar existe SÓ para isto. Se ele aparecer
+     em botão, banner ou ícone decorativo, perde a função de sinal. */
+  --confianca-alta-bg: #ECF5F3;
+  --confianca-alta-fg: #0A3730;
+  --confianca-alta-border: #9CC9C0;
+
+  --confianca-media-bg: #FDF6E7;
+  --confianca-media-fg: #8A5D0A;
+  --confianca-media-border: #E0B858;
+
+  /* Tipografia */
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Instrument Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Medida de leitura. 68ch em 15px dá cerca de 620px, que é onde a linha para
+     de forçar movimento de cabeça. */
+  --leitura: 68ch;
+}

@@ -1,0 +1,46 @@
+{
+  "_nota": "ESTE arquivo documenta a ESTRUTURA do mapa, e é o único versionado. Os pares reais não vivem em arquivo nenhum do repositório: eles ficam na tabela `anonimizacao`, carregados por scripts/semear_mapa.mjs a partir de um arquivo local fora do versionamento.",
+
+  "_por_que": "O mapa de anonimização é, por construção, a chave de re-identificação: cada par liga o nome fictício ao nome real. Versioná-lo entregaria o dicionário completo a quem clonasse o repositório, e o pseudônimo viraria decoração. Este exemplo documenta a ESTRUTURA do mecanismo sem conter nenhum valor real.",
+
+  "_como_usar": "Copie para um arquivo local fora do versionamento (o padrão é mapa-anonimizacao.local.json na raiz), preencha com os pares reais e rode `node scripts/semear_mapa.mjs` para carregar na tabela `anonimizacao`. Os dois consumidores, o script de ingestão e a edge function, leem do banco.",
+
+  "_nao_tente_por_no_gitignore": "Foi a primeira tentativa, e quebrou a aplicação. A CLI do Supabase respeita o .gitignore ao empacotar a edge function, então o arquivo não subia, o import falhava no boot e a função devolvia WORKER_ERROR em toda requisição. A lição é que o mapa é SEGREDO, e segredo não vive em arquivo de código, nem versionado nem ignorado.",
+
+  "_regras_que_o_formato_impoe": {
+    "ordem": "O consumidor ordena por tamanho do lado esquerdo, decrescente. Sem isso, o termo curto é substituído dentro do longo: 'ACME' trocado antes de 'ACMEClinic' produz 'FicticiaClinic'.",
+    "concordancia": "Substituir nome próprio por expressão de outro gênero quebra a frase. Se 'o Produto' vira 'a Formação', declare também 'do Produto' e 'ao Produto'. Não existe substituição de texto gramaticalmente neutra.",
+    "sigla_ambigua": "Uma sigla pode significar a empresa em um trecho e a disciplina em outro. Mapear às cegas produz frases sem sentido. Prefira expandir para o termo genérico.",
+    "redundancia": "Se o texto original já contém a palavra que você vai usar no substituto, sai repetido: 'grupo da comunidade Tribo' virando 'grupo da comunidade Comunidade' é o caso real que aconteceu aqui.",
+    "prefixo_underscore": "Entradas cuja chave começa com _ são notas e são filtradas pelo consumidor, não são termos."
+  },
+
+  "_o_que_o_mapa_nao_protege": "Ele age na ENTRADA do modelo: nos trechos durante a ingestão e no cadastro em runtime. Não age no prompt de sistema, não age em arquivo versionado, e não age em imagem. Cada uma dessas superfícies precisa de tratamento próprio.",
+
+  "termos": [
+    ["_nota_exemplo", "Pares abaixo são ilustrativos, de fictício para fictício."],
+
+    ["da Acme Educação", "do Instituto Exemplo"],
+    ["na Acme Educação", "no Instituto Exemplo"],
+    ["a Acme Educação", "o Instituto Exemplo"],
+    ["Acme Educação", "Instituto Exemplo"],
+
+    ["Formação AcmeUm", "Formação Alfa"],
+    ["do AcmeUm", "da Formação Alfa"],
+    ["ao AcmeUm", "à Formação Alfa"],
+    ["o AcmeUm", "a Formação Alfa"],
+    ["AcmeUm", "Formação Alfa"],
+
+    ["AcmeConf", "Encontro Regional"],
+    ["Tribo Acme", "Tribo Exemplo"],
+
+    ["00.000.000/0001-00", "00.000.000/0001-00"],
+    ["(00) 00000-0000", "canal oficial de atendimento"],
+    ["contato@acme.exemplo", "contato@institutoexemplo.exemplo"],
+
+    ["Dr. Nome Real Da Pessoa", "Dr. N. Sobrenome"],
+    ["Entidade Parceira Real", "entidade parceira da área"],
+
+    ["ACME", "nome genérico da disciplina"]
+  ]
+}
