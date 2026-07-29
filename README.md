@@ -112,6 +112,8 @@ cp .env.example .env    # preencher SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, GEM
 | `node scripts/buscar.mjs "pergunta"` | testa a recuperação isoladamente |
 | `node scripts/testar_chat.mjs rotas` | bateria de roteamento |
 | `node scripts/testar_chat.mjs guardrails --gravar` | bateria de guardrails, grava em `testes_guardrail` |
+| `npm run pdf` | regera `docs/DOCUMENTO_TEORICO.pdf` a partir do markdown |
+| `npm run prints` | regera as capturas de `docs/prints/` |
 
 Deploy da edge function:
 
@@ -138,6 +140,7 @@ Consequência prática: quem clonar o repositório roda o código, mas precisa d
 ```
 docs/
   DOCUMENTO_TEORICO.md    documento da disciplina, sete tópicos do enunciado
+  DOCUMENTO_TEORICO.pdf   o mesmo documento em PDF, gerado por npm run pdf
   TOKENS.css              tema em variáveis CSS
 scripts/
   gerar_alunos.mjs        dados sintéticos, semente fixa
@@ -153,7 +156,7 @@ supabase/
 
 ## Governança
 
-Resumo do que está detalhado em [docs/DOCUMENTO_TEORICO.md](docs/DOCUMENTO_TEORICO.md).
+Resumo do que está detalhado em [docs/DOCUMENTO_TEORICO.md](docs/DOCUMENTO_TEORICO.md), também disponível em [PDF](docs/DOCUMENTO_TEORICO.pdf).
 
 **Dados sintéticos verificáveis.** Gerados por script versionado com semente fixa. O esquema omite deliberadamente CPF, endereço, data de nascimento e CRM, que existem no CRM real para logística e não respondem nenhuma pergunta do escopo.
 

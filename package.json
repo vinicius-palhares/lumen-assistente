@@ -10,12 +10,14 @@
     "seed": "npm run gerar-alunos && npm run ingerir",
     "buscar": "node scripts/buscar.mjs",
     "testar": "node scripts/testar_chat.mjs",
-    "prints": "node scripts/prints.mjs"
+    "prints": "node scripts/prints.mjs",
+    "pdf": "node scripts/pdf.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.45.0"
   },
   "devDependencies": {
+    "marked": "^18.0.7",
     "playwright": "^1.62.0"
   },
   "engines": {
