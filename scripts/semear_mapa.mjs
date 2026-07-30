@@ -10,13 +10,14 @@
  *
  * O arquivo É a chave de re-identificação, porque cada par liga o termo real ao
  * fictício. Versioná-lo num repositório público entregaria o dicionário completo.
- * A primeira tentativa foi colocá-lo no .gitignore, e isso quebrou a aplicação: a
- * CLI do Supabase respeita o .gitignore ao empacotar a edge function, o import
- * passou a falhar no boot, e a função devolvia WORKER_ERROR em toda requisição.
+ * A primeira tentativa foi deixá-lo em arquivo dentro da pasta da função e apenas
+ * ignorá-lo no git. Isso não resolve: o código passa a importar um arquivo que não
+ * existe no repositório, então quem clona não roda, e o segredo continua em disco
+ * ao lado do código, a um `git add -f` de ser publicado.
  *
  * A lição é que o mapa é segredo. Segredo não vive em arquivo de código, nem
- * versionado nem ignorado. No banco ele fica fora do repositório, fora do bundle,
- * e com uma única fonte para os dois consumidores.
+ * versionado nem ignorado. No banco ele fica fora do repositório, com uma única
+ * fonte para os dois consumidores, e sob RLS sem política, que nega tudo.
  */
 
 import { readFile } from 'node:fs/promises'

@@ -27,9 +27,9 @@ kb/
 # dicionário completo de fictício para real, entidade por entidade, e torna o
 # pseudônimo decorativo. É pior que não anonimizar, porque parece proteção.
 #
-# Colocá-lo no .gitignore dentro da pasta da função quebrou a aplicação: a CLI do
-# Supabase respeita o .gitignore ao empacotar, o import falhou no boot e a função
-# devolvia WORKER_ERROR. A conclusão é que o mapa é SEGREDO, e segredo não vive em
+# Ignorar um arquivo de código que a função importa também não resolve: o build
+# fica dependente de um arquivo que não existe no repositório, e quem clonar não
+# tem como rodar. A conclusão é que o mapa é SEGREDO, e segredo não vive em
 # arquivo de código. Ele agora vive na tabela `anonimizacao`, e este arquivo local
 # é só a semente, carregada por scripts/semear_mapa.mjs.
 mapa-anonimizacao.local.json
