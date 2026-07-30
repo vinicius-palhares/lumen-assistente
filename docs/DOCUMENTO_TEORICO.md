@@ -130,7 +130,7 @@ A lição sobre construção assistida está na seção 6, porque não foi só g
 
 Dois usos distintos, com finalidades distintas.
 
-**Agentes de levantamento**, em tempo de desenvolvimento. Dois subagentes autônomos com escopos disjuntos, rodando em paralelo, cada um com instruções de privacidade próprias. O agente do Notion recebeu ordem explícita de reportar estrutura e nunca conteúdo pessoal, porque o workspace contém páginas nominais com histórico clínico e financeiro por aluno.
+**Agentes de levantamento**, em tempo de desenvolvimento. Dois subagentes autônomos com escopos disjuntos, rodando em paralelo, cada um com instruções de privacidade próprias. O agente do Notion recebeu ordem explícita de reportar estrutura e nunca conteúdo pessoal, porque o workspace contém páginas nominais com o histórico de atendimento e a situação financeira de cada aluno.
 
 **Roteador de intenção**, em tempo de execução. É um agente classificador com saída estruturada, e a decisão dele determina que ferramenta o sistema usa. Não é enfeite: é o que permite que a mesma interface responda "quanto tempo dura a Formação Clínica" e "em que turma eu estou" corretamente.
 
@@ -196,7 +196,9 @@ Nenhum dado real de aluno existe na aplicação. Os 40 perfis são gerados por s
 
 O levantamento foi conduzido sobre **estrutura, não sobre conteúdo**: os agentes reportaram tipos de campo e densidade de preenchimento, sem extrair o registro de pessoa alguma. O modelo de dados da aplicação nasceu dessa estrutura e carrega apenas os campos que respondem às perguntas do escopo, todos preenchidos com valor sintético. Campo que não responde pergunta nenhuma ficou de fora, e a decisão de minimização está registrada em comentário na própria migração do banco.
 
-**O que fica como estudo.** Um sistema equivalente em operação trataria dado pessoal real, e parte dele seria dado sensível, já que histórico de saúde está na categoria que a LGPD protege de forma mais estrita. Aí a discussão sai da arquitetura e entra em conformidade: base legal do tratamento, minimização e finalidade declarada, prazo de retenção, atendimento aos direitos do titular e registro de quem consultou o quê. São os princípios do art. 6 e os direitos do art. 18 da lei. Dado sintético contorna o problema, e para um projeto acadêmico público é a escolha correta, mas contornar não é resolver: mapear esses requisitos é o passo anterior a qualquer versão que toque cadastro real.
+**O que fica como estudo.** Um sistema equivalente em operação trataria dado pessoal real, do tipo comum: identificação, contato, matrícula e histórico de progresso. A discussão sairia da arquitetura e entraria em conformidade, com base legal do tratamento, minimização e finalidade declarada, prazo de retenção, atendimento aos direitos do titular e registro de quem consultou o quê. São os princípios do art. 6 e os direitos do art. 18 da LGPD.
+
+O detalhe que o projeto expõe é que essa classificação **não é estável**. O workspace de origem guarda anotação nominal por aluno, e ingerir essas páginas mudaria a natureza do tratamento sem que uma linha do código mudasse. Por isso a ingestão é por lista explícita, e não por varredura: num sistema de recuperação, o alcance da fonte é decisão de conformidade, não só de engenharia. Dado sintético contorna o problema, e para um projeto acadêmico público é a escolha correta, mas contornar não é resolver.
 
 ### De-identificação da instituição
 
@@ -222,7 +224,7 @@ Residual assumido: a combinação do nome do método clínico com o nome da disc
 
 ### Ingestão por lista explícita
 
-A ingestão recebe uma lista de páginas. Não há varredura recursiva, não há "pegar tudo de um database". O motivo é concreto: o workspace contém dezenas de páginas nominais com histórico clínico e financeiro por aluno. Uma ingestão ingênua as recolheria.
+A ingestão recebe uma lista de páginas. Não há varredura recursiva, não há "pegar tudo de um database". O motivo é concreto: o workspace contém dezenas de páginas nominais com histórico de atendimento e situação financeira de aluno. Uma ingestão ingênua as recolheria.
 
 O script **aborta** se encontrar uma fonte citada que não esteja no manifesto, antes de gastar cota de API. Sem entrada no manifesto não há como derivar o rótulo de confiança, e trecho sem rótulo é pior que trecho ausente. É falha fechada por desenho.
 

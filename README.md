@@ -160,7 +160,7 @@ Resumo do que está detalhado em [docs/DOCUMENTO_TEORICO.md](docs/DOCUMENTO_TEOR
 
 **Dados sintéticos verificáveis.** Gerados por script versionado com semente fixa. O levantamento olhou estrutura, não conteúdo, e o esquema carrega só os campos que respondem alguma pergunta do escopo: documento de identificação, contato e endereço ficaram fora por minimização, nem sintéticos.
 
-**Ingestão por lista explícita.** Sem varredura recursiva. O workspace de origem contém páginas nominais com histórico clínico e financeiro por aluno. O script aborta se encontrar fonte fora do manifesto, antes de gastar cota.
+**Ingestão por lista explícita.** Sem varredura recursiva. O workspace de origem contém páginas nominais com histórico de atendimento e situação financeira de aluno. O script aborta se encontrar fonte fora do manifesto, antes de gastar cota.
 
 **Guardrail estrutural, não de instrução.** A regra de não revelar dado de outro aluno não está no prompt: a função só consulta o identificador da sessão, e não existe caminho de código que traga outro registro.
 
