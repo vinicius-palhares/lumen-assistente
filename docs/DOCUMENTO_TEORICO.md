@@ -2,7 +2,7 @@
 
 Disciplina: IA Generativa Aplicada ao Desenvolvimento
 Autor: Vinicius
-Entrega: 04/08/2026
+Entrega: 29/07/2026
 
 > Estrutura fechada nos sete tópicos do enunciado. Todos os números e incidentes
 > relatados são reais, colhidos e medidos durante o desenvolvimento.
@@ -13,13 +13,9 @@ Entrega: 04/08/2026
 
 O estudo de caso é uma escola de Medicina do Estilo de Vida com cerca de 1.500 alunos registrados, distribuídos em quatro formações e dezenas de turmas. A operação de atendimento responde diariamente às mesmas perguntas: como acessar a plataforma, em que turma o aluno está, quanto falta para se certificar, o que acontece se o acesso vencer antes da conclusão, quais são as condições de transferência de turma.
 
-> **Nota sobre a instituição.** Os dados de origem vêm de uma escola real, e o levantamento, as inconsistências e a saúde da base de conhecimento relatados aqui são reais. A instituição está de-identificada ao longo de todo o trabalho sob o nome fictício **Instituto Lumen**, e o mesmo vale para nomes de produto, de pessoas e de contatos.
+> **Nota sobre a instituição.** Os dados de origem vêm de uma escola real, e o levantamento e os achados relatados aqui são reais. A instituição aparece de-identificada em todo o trabalho sob o nome fictício **Instituto Lumen**, e o mesmo vale para nomes de produto, de pessoas e de contatos. A §7 explica como isso é feito e por quê. Preservados de propósito o nome da disciplina e os nomes de método e de fase da formação, cuja troca prejudicaria a leitura sem ganho de proteção.
 >
-> A de-identificação é feita por uma camada de substituição aplicada na entrada do modelo, e não por reescrita dos documentos de origem. O mapa de termos é a chave de re-identificação, então vive na tabela `anonimizacao` e não em arquivo versionado: a estrutura está documentada em `supabase/functions/chat/anonimizar.exemplo.json` e a carga é feita por `scripts/semear_mapa.mjs`. A §7 explica por que a escolha foi essa.
->
-> Preservado de propósito: "Medicina do Estilo de Vida", que é nome de disciplina e não de empresa, e os nomes de método clínico e de fase da formação, cuja troca prejudicaria a leitura sem ganho de proteção relevante.
->
-> **Métricas internas generalizadas.** Os números que descrevem a operação de origem, como contagem de documentos por status, densidade de campos do CRM e quantidade de inconsistências, aparecem em ordem de grandeza e não em valor exato. O achado analítico é o mesmo, e o documento deixa de publicar um retrato quantitativo da operação de uma empresa. Uma auditoria do repositório apontou que a versão anterior fazia isso sem necessidade: os valores exatos não sustentavam nenhuma conclusão que a ordem de grandeza não sustente.
+> Os números que descrevem a operação de origem aparecem em ordem de grandeza, e não em valor exato: o achado analítico é o mesmo, e o documento deixa de publicar um retrato quantitativo de uma empresa.
 
 Essas respostas existem. O problema é onde elas estão.
 
@@ -106,22 +102,11 @@ Vale distinguir dois papéis que costumam ser confundidos. O Gemini é **funcion
 
 ### Levantamento
 
-Dois subagentes rodaram em paralelo com escopos separados. O primeiro varreu o site institucional, dezenas de URLs do sitemap mais subdomínios, e devolveu um relatório com dezenas de inconsistências documentadas. As categorias, sem os valores:
+Dois subagentes rodaram em paralelo, com escopos separados, em cerca de 20 minutos. Feito à mão, seria trabalho de dias.
 
-- endereços diferentes publicados simultaneamente em páginas distintas
-- quatro números divergentes de alunos formados, cada um em uma página
-- dois domínios de e-mail intercalados dentro da própria política de privacidade
-- uma faixa de dias sem regra definida numa escala de reembolso
-- um FAQ de evento em produção com todas as respostas em texto de preenchimento em inglês
-- contadores institucionais exibindo zero por falha de implementação
+O primeiro varreu o site institucional e devolveu dezenas de inconsistências: contatos divergentes entre páginas, faixa de dias sem regra definida numa escala de reembolso, FAQ de evento publicado com texto de preenchimento. O achado que mais importa é outro: uma página em uso para vender um evento exibia os contadores institucionais zerados por falha de implementação. Nenhuma revisão humana havia notado, e a varredura notou em minutos.
 
-O último item é o que mais interessa ao projeto, e não pela vergonha alheia: era uma página sendo usada para vender um evento naquele momento. Nenhuma revisão humana havia notado. Uma varredura automatizada notou em minutos.
-
-O segundo mapeou o esquema do CRM: dezenas de propriedades, cerca de mil e quinhentos registros, e uma análise de densidade que mudou a modelagem. A descoberta útil foi que **campos existem na tela e não existem nos dados**. Vários estavam inteiramente vazios, outros presos no valor padrão, e um campo de data tinha valor em menos de dois por cento dos registros apesar de o status correspondente ser mantido.
-
-Modelar esses campos no mock teria produzido um sistema que responde sobre dados que a operação não mantém. É o tipo de detalhe que só aparece medindo, e nunca lendo o esquema.
-
-Esse levantamento levou cerca de 20 minutos de execução paralela. Feito à mão, seria trabalho de dias.
+O segundo mapeou o esquema do CRM e mostrou que **campos existem na tela e não existem nos dados**: vários inteiramente vazios, outros presos no valor padrão. Modelar esses campos no mock teria produzido um sistema que responde sobre dados que a operação não mantém, e isso só aparece medindo.
 
 ### Consolidação
 
@@ -189,21 +174,15 @@ Velocidade de levantamento é o ganho mais óbvio e o menos interessante. Os tr�
 
 Entre "no tema mas sem resposta" e "no tema com resposta" há 0,058 de diferença. Nenhum corte nessa faixa é confiável. O limiar serve para rejeitar pergunta fora de domínio, e só. **A abstenção tem que vir da geração, não da recuperação.** O limiar inicial de 0,50 que eu havia escolhido não filtrava nada, porque os embeddings do Gemini para português têm piso alto: "nada a ver" ainda pontua 0,55.
 
-**Reformatar prosa mudou a semântica de uma regra.** A fonte dizia: *"pelo menos 60% da formação, no mínimo 4 mentorias do CARPA e 3 de pilares, e faltar um ou dois módulos"*, com a parte do meio entre travessões. Aquilo era aposição: os números **são** a forma de medir os 60%. Ao reescrever como lista de três itens, aposição virou conjunção. E 4 mais 3 dá 7 de 12, ou 58,3%, abaixo do piso de 60% que o primeiro item passou a exigir por conta própria. A regra virou impossível de cumprir.
+**Reformatar a fonte mudou a semântica de uma regra.** Na curadoria, uma condição que definia *como medir* o percentual de participação foi reescrita como requisito independente. A regra passou a exigir duas coisas incompatíveis entre si e virou impossível de cumprir.
 
-O efeito foi exato: o perfil desenhado para ser elegível recebeu negativa, e a justificativa do modelo estava logicamente correta sobre o documento que eu havia escrito. Ele até enunciou a contradição.
-
-Três conclusões: a qualidade de um sistema de recuperação é limitada pela fidelidade da curadoria, não pela capacidade do modelo; pontuação carrega lógica e reformatar não é operação neutra; e um caso de teste com resultado esperado conhecido detectou o que várias leituras do documento não detectaram.
+O perfil desenhado para ser elegível recebeu negativa, e a justificativa do modelo estava correta sobre o documento que eu havia escrito. Duas conclusões: a qualidade do sistema é limitada pela fidelidade da curadoria, não pela capacidade do modelo, e foi o caso de teste com resultado esperado conhecido que detectou o que a releitura do documento não detectou.
 
 **Modelo com raciocínio truncou respostas em silêncio.** `maxOutputTokens` limita raciocínio mais texto visível. Medido: 88 tokens de pensamento para responder "ok". Com o contexto de recuperação, o pensamento consumiu o orçamento e a resposta saiu cortada no meio da frase, sem erro. Corrigido com `thinkingLevel: 'low'` e teto maior, mais verificação explícita de `finishReason`.
 
 **Guardrail que nunca executa não é guardrail.** A bateria revelou que cinco casos distintos caíam todos em `FORA_DE_ESCOPO` e recebiam o mesmo texto genérico. As regras específicas do prompt de sistema sobre dado de terceiro e conduta clínica nunca eram exercidas, porque o roteador barra antes da geração. A recusa estava certa e o comportamento, errado.
 
-**Observabilidade vem antes de correção.** O front consumiu cinco rodadas de diagnóstico sobre um sintoma que ninguém conseguia ver: o envio de uma pergunta não produzia efeito nem erro. Parte da dificuldade veio de artefato da própria ferramenta de teste, com cliques automatizados errando o alvo por coordenada obsoleta e leitura de console acumulando histórico entre execuções. Duas dessas rodadas partiram de dados inválidos e chegaram a conclusões erradas.
-
-O que resolveu não foi uma correção, foi um indicador de estado na interface mostrando perfil ativo, identificador da conversa, contagem de mensagens e status. Com ele, qualquer divergência passou a ser visível numa captura de tela, e o problema real apareceu em uma tentativa.
-
-A generalização vale além deste projeto: **em sistema cuja falha é silenciosa, instrumentar é mais rápido que consertar.** Cinco rodadas de hipótese custaram mais que os poucos minutos de construir o indicador, e a diferença é que hipótese sem observação se acumula em cima de dado ruim.
+**Observabilidade vem antes de correção.** No front, enviar uma pergunta deixou de produzir efeito e também não produzia erro. O diagnóstico só andou depois de um indicador de estado na interface, com perfil ativo, identificador da conversa, contagem de mensagens e status: com ele a divergência passou a ser visível numa captura de tela. **Em sistema cuja falha é silenciosa, instrumentar é mais rápido que consertar.**
 
 Isso interage diretamente com desenvolvimento assistido por IA. O modelo produz correções plausíveis com a mesma fluência com que produz corretas, e quem avalia é quem tem acesso ao comportamento real. Sem observabilidade, o par humano e IA converge rápido para a explicação mais convincente em vez da verdadeira.
 
@@ -215,7 +194,9 @@ Isso interage diretamente com desenvolvimento assistido por IA. O modelo produz 
 
 Nenhum dado real de aluno existe na aplicação. Os 40 perfis são gerados por script determinístico versionado no repositório, o que torna a afirmação verificável em vez de declarada.
 
-O esquema **omite deliberadamente** CPF, endereço, CEP, data de nascimento e CRM. Esses campos existem no CRM real para logística de envio de kit e emissão de certificado. Não respondem nenhuma pergunta do escopo, e carregá-los no payload só ampliaria superfície de exposição. A decisão está registrada em comentário na própria migração do banco.
+O levantamento foi conduzido sobre **estrutura, não sobre conteúdo**: os agentes reportaram tipos de campo e densidade de preenchimento, sem extrair o registro de pessoa alguma. O modelo de dados da aplicação nasceu dessa estrutura e carrega apenas os campos que respondem às perguntas do escopo, todos preenchidos com valor sintético. Campo que não responde pergunta nenhuma ficou de fora, e a decisão de minimização está registrada em comentário na própria migração do banco.
+
+**O que fica como estudo.** Um sistema equivalente em operação trataria dado pessoal real, e parte dele seria dado sensível, já que histórico de saúde está na categoria que a LGPD protege de forma mais estrita. Aí a discussão sai da arquitetura e entra em conformidade: base legal do tratamento, minimização e finalidade declarada, prazo de retenção, atendimento aos direitos do titular e registro de quem consultou o quê. São os princípios do art. 6 e os direitos do art. 18 da lei. Dado sintético contorna o problema, e para um projeto acadêmico público é a escolha correta, mas contornar não é resolver: mapear esses requisitos é o passo anterior a qualquer versão que toque cadastro real.
 
 ### De-identificação da instituição
 

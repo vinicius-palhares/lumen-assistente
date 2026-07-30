@@ -118,9 +118,9 @@ create table alunos (
 comment on table alunos is
   'DADOS 100% SINTÉTICOS. Nenhum registro corresponde a pessoa real. '
   'Schema espelha o CRM da instituição de origem, o conteúdo não. Gerado por scripts/gerar_alunos.mjs. '
-  'Campos deliberadamente ausentes: CPF, endereço, CEP, data de nascimento, '
-  'CRM/RQE. Existem no CRM real para logística de kit e certificado, não '
-  'respondem nenhuma pergunta do escopo, e carregá-los só ampliaria exposição.';
+  'Minimização por desenho: só entram os campos que respondem alguma pergunta '
+  'do escopo. Documento de identificação, contato e endereço não entram, nem '
+  'sintéticos, porque nenhuma resposta depende deles.';
 
 -- Apenas agregação aritmética. A REGRA de elegibilidade à extensão de 30 dias
 -- não está aqui de propósito: ela vive na base de conhecimento e o modelo a

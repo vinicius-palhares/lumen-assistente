@@ -77,21 +77,20 @@ const ESTILO = `
     text-wrap: balance;
   }
 
+  /* As seções NÃO abrem página. A primeira prova abria, e o preço foi meia
+     página em branco no pé de quase toda seção. O texto flui, e a régua
+     colorida mais o respiro acima já marcam o começo de cada tópico. */
   h2 {
     font-size: 14pt;
-    margin: 0 0 12pt;
+    margin: 22pt 0 12pt;
     padding-bottom: 5pt;
     border-bottom: 1.5pt solid var(--primaria);
     color: var(--primaria);
     text-align: left;
-    break-before: page;
     break-after: avoid;
   }
 
-  /* Cada uma das sete seções abre página, o que ajuda o leitor a mapear os
-     tópicos do enunciado. A primeira é exceção: forçar quebra ali deixaria a
-     página de abertura com só o título e três quartos de papel em branco. */
-  h2:first-of-type { break-before: auto; margin-top: 6pt; }
+  h2:first-of-type { margin-top: 6pt; }
 
   h3 {
     font-size: 11.5pt;
